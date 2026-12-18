@@ -2,12 +2,16 @@
 
 Fixes the diagnostic at the cursor with one key: you choose a fix, and the plugin edits the code.
 
+![Three MapStruct problems of a mapper, each one fixed with one key](demo/demo.gif)
+
 ## Features
 
 - **One key** for a diagnostic on the cursor line, or for a diagnostic of the method under the cursor (for example,
   when the cursor is on one of its annotations). A picker opens when several diagnostics match.
 - **Current position**: the plugin uses the line where the diagnostic is shown now, also after you edit the lines
   above it.
+- **Save between two fixes**: MapStruct reports its diagnostics again only after a save and a build. Save the file
+  after a fix, and the other diagnostics go to their new lines.
 - **Language modules**, loaded by filetype. Java is built in, with fixes for
   [MapStruct](https://mapstruct.org/) diagnostics:
   - Unmapped target properties: add `@Mapping(target = "…", source = "")` or `@Mapping(target = "…", ignore = true)`
@@ -76,5 +80,11 @@ Each fix module has a `resolve(ctx)` function. It loads only when its fix runs.
 
 Run `busted` in the repo root. The specs use the shared test helper of reef.nvim. If reef.nvim is not in
 `~/tools/nvim.projects/reef.nvim` or in the lazy.nvim folder, set `REEF_PATH` to its folder.
+
+## Demo
+
+`demo/render.sh` renders the GIF again with [VHS](https://github.com/charmbracelet/vhs). The tape
+`demo/demo.tape` drives a real Neovim with jdtls and mapstruct.nvim, with the keys of my config. The demo project
+uses MapStruct 1.6.3: it and its processor must be in the local Maven repository.
 
 **Status: stable beta.** I use the plugin every day, and it has automated tests. The API can still change.
